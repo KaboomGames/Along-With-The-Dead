@@ -48,12 +48,14 @@ public class AIMove : MonoBehaviour
     }
 
     #region OnTriggers
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         if (other.name == "Player")
         {
-            playerDetected = true;
             playerTransform = other.transform;
+            NavMeshPath path = new NavMeshPath();
+            if (agent.CalculatePath(playerTransform.position, path) && path.status == NavMeshPathStatus.PathComplete)
+                playerDetected = true;
         }
     }
     #endregion
@@ -73,6 +75,8 @@ public class AIMove : MonoBehaviour
             agent.SetDestination(playerTransform.position);
             agent.speed = chaseSpeed;
             PlayChaseAmbient();
+            Vector3 newLookAt = new Vector3(playerTransform.position.x, this.transform.position.y, playerTransform.position.z);
+            this.transform.LookAt(newLookAt);
         }
     }
 

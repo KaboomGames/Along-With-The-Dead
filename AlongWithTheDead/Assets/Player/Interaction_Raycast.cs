@@ -13,8 +13,9 @@ public class Interaction_Raycast : MonoBehaviour
     private PickUpWeapon puw_ref;
     private AmmoStack as_ref;
     private PickUpItem pui_ref;
+    private Door door_ref;
     private WeaponManager wm;
-    private PlayerMovement pm;
+    [HideInInspector] public PlayerMovement pm;
 
     [Header("Inventory")]
     public Image[] inventoryImage;
@@ -38,6 +39,10 @@ public class Interaction_Raycast : MonoBehaviour
             PickUpWeapon puw = hit.transform.GetComponent<PickUpWeapon>();
             AmmoStack ammoStack = hit.transform.GetComponent<AmmoStack>();
             PickUpItem pui = hit.transform.GetComponent<PickUpItem>();
+            Door door = hit.transform.GetComponent<Door>();
+            if (door == null)
+                door = hit.transform.root.GetComponent<Door>();
+
             if (puw != null)
             {
                 puw_ref = puw;
@@ -52,6 +57,11 @@ public class Interaction_Raycast : MonoBehaviour
             {
                 pui_ref = pui;
                 pui.Interacting(this);
+            }
+            else if (door != null)
+            {
+                door_ref = door;
+                door.Interacting(this);
             }
         }
         else
@@ -75,6 +85,11 @@ public class Interaction_Raycast : MonoBehaviour
         {
             pui_ref.StopInteracting();
             pui_ref = null;
+        }
+        else if (door_ref != null)
+        {
+            door_ref.StopInteracting();
+            door_ref = null;
         }
     }
     #endregion

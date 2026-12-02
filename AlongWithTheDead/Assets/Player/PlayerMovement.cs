@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Components")]
     public CharacterController characterController;
     public CapsuleCollider capsuleCollider;
-    private InputSystem_Actions inputActions;
+    [HideInInspector] public InputSystem_Actions inputActions;
     public Animator playerAnimator;
 
     [Header("Movement")]
