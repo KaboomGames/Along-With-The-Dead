@@ -9,10 +9,28 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu/MainMenu.unity
     guid: 33d731031401ae74790cdce4bc2d1d2d
   - enabled: 1
-    path: Assets/Scenes/LoadingScreen/LoadingScreen.unity
+    path: Assets/Scenes/LoadingScreen/LS_Entrance.unity
     guid: a7061cf83dbf76a42b89fb97b843a655
   - enabled: 1
-    path: Assets/Scenes/TestCampaing.unity
+    path: Assets/Scenes/Prototype/Entrance.unity
     guid: a553e7bdba4d8624da6a32592d6efac3
+  - enabled: 1
+    path: Assets/Scenes/LoadingScreen/LS_Follow.unity
+    guid: 34f127c1485da654d9306cdf8d81ad79
+  - enabled: 1
+    path: Assets/Scenes/Prototype/Follow.unity
+    guid: 0db8926b94fe4e148b750843323cc249
+  - enabled: 1
+    path: Assets/Scenes/LoadingScreen/LS_Path.unity
+    guid: 59194a7c30a10a64a9df5cd5f3a77682
+  - enabled: 1
+    path: Assets/Scenes/Prototype/Path.unity
+    guid: 0e777e5249c279e41b2c5dba2317d5c4
+  - enabled: 1
+    path: Assets/Scenes/LoadingScreen/LS_Finale.unity
+    guid: f756ae92eeae54f4abe1c3e4b182552b
+  - enabled: 1
+    path: Assets/Scenes/Prototype/Finale.unity
+    guid: c246ea8285daad94eb6dbc66e6e70509
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

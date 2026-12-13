@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class MainMenuController : MonoBehaviour
 {
+    private int mapID;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,7 +17,12 @@ public class MainMenuController : MonoBehaviour
 
     public void StartButton()
     {
-        SceneManager.LoadScene(1);
+        SceneManager.LoadScene(mapID - 1);
+    }
+
+    public void SelectMapID(int id)
+    {
+        mapID = id;
     }
 
     public void QuitButton()

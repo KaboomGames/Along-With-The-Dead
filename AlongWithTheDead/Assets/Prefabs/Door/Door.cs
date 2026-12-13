@@ -1,14 +1,20 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Door : MonoBehaviour
 {
     #region Variables
     [Header("Interaction")]
     public bool interacted;
+    public bool locked;
     public GameObject outline;
     public GameObject nonOutline;
     public int counter;
-    public bool isClosed;
+    [HideInInspector] public bool isClosed;
+    public bool endSubCampaign;
+    public bool playerInSafezone;
+    public int newSceneIndex;
 
     [Header("References")]
     private Interaction_Raycast ir;
@@ -28,14 +34,17 @@ public class Door : MonoBehaviour
         inputActions = new InputSystem_Actions();
         inputActions.Player.Enable();
 
-        if (counter == 1 && !isClosed)
-            animator.Play("Open");
+        if (!locked)
+        {
+            if (counter == 1 && !isClosed)
+                animator.Play("Open");
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (inputActions.Player.Interact.WasPressedThisFrame())
+        if (inputActions.Player.Interact.WasPressedThisFrame() && interacted)
         {
             if (counter == 0)
             {
@@ -53,6 +62,7 @@ public class Door : MonoBehaviour
                 {
                     animator.Play("Close");
                     isClosed = true;
+                    StartCoroutine(CheckSafeZone());
                 }
             }
         }
@@ -61,9 +71,13 @@ public class Door : MonoBehaviour
     #region Interacting
     public void Interacting(Interaction_Raycast irRef)
     {
-        ir = irRef;
-        outline.SetActive(true);
-        nonOutline.SetActive(false);
+        if (!locked)
+        {
+            ir = irRef;
+            outline.SetActive(true);
+            nonOutline.SetActive(false);
+            interacted = true;
+        }
     }
 
     public void StopInteracting()
@@ -71,6 +85,7 @@ public class Door : MonoBehaviour
         ir = null; 
         outline.SetActive(false);
         nonOutline.SetActive(true);
+        interacted = false;
     }
     #endregion
 
@@ -81,6 +96,16 @@ public class Door : MonoBehaviour
         source.clip = clips[id];
         source.volume = clipsVolume[id];
         source.Play();
+    }
+    #endregion
+
+    #region Check Safe Zone Door
+    IEnumerator CheckSafeZone()
+    {
+        yield return new WaitForSeconds(3f);
+        if(endSubCampaign)
+            if (playerInSafezone)
+                SceneManager.LoadScene(newSceneIndex);
     }
     #endregion
 }

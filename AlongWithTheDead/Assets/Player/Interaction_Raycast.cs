@@ -41,7 +41,7 @@ public class Interaction_Raycast : MonoBehaviour
             PickUpItem pui = hit.transform.GetComponent<PickUpItem>();
             Door door = hit.transform.GetComponent<Door>();
             if (door == null)
-                door = hit.transform.root.GetComponent<Door>();
+                door = hit.transform.GetComponentInParent<Door>();
 
             if (puw != null)
             {

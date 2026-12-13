@@ -85,7 +85,7 @@ public class LoadingScreenManager : MonoBehaviour
     // -------------------------------------------------------
 
     /// <summary>
-    /// Loads the scene set in the public sceneIndex field.
+    /// Loads the scene set in the public newSceneIndex field.
     /// </summary>
     public void LoadScene()
     {
