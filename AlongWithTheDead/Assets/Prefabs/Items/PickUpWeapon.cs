@@ -42,8 +42,8 @@ public class PickUpWeapon : MonoBehaviour
         {
             isClose = true;
             wm = other.GetComponent<WeaponManager>();
-            model[weaponID].SetActive(false);
-            outlineModel[weaponID].SetActive(true);
+            model[0].SetActive(false);
+            model[1].SetActive(true);
         }
     }
 
@@ -53,36 +53,35 @@ public class PickUpWeapon : MonoBehaviour
         {
             isClose = false;
             wm = null;
-            model[weaponID].SetActive(true);
-            outlineModel[weaponID].SetActive(false);
+            model[0].SetActive(true);
+            model[1].SetActive(false);
         }
     }
     #endregion
 
     #region Interaction Raycast
     [Header("Interaction")]
-    public GameObject[] model;
-    public GameObject[] outlineModel;
+    public GameObject[] model; //0 nonOutline, 1 Outline
     public void Interacting(WeaponManager weaponManager)
     {
         isClose = true;
-        model[weaponID].SetActive(false);
-        outlineModel[weaponID].SetActive(true);
+        model[0].SetActive(false);
+        model[1].SetActive(true);
         wm = weaponManager;
     }
 
     public void StopInteracting()
     {
         isClose = false;
-        model[weaponID].SetActive(true);
-        outlineModel[weaponID].SetActive(false);
+        model[0].SetActive(true);
+        model[1].SetActive(false);
         wm = null;
     }
     #endregion
 
     private void Start()
     {
-        model[weaponID].SetActive(true);
+        model[0].SetActive(true);
     }
 
     // Update is called once per frame
@@ -118,12 +117,8 @@ public class PickUpWeapon : MonoBehaviour
         magazine = mag;
         amount = Amount;
         maxAmmo = max;
-        for (int i = 0; i < model.Length; i++)
-        {
-            model[i].SetActive(false);
-            outlineModel[i].SetActive(false);
-        }
-        outlineModel[weaponID].SetActive(true);
+        model[0].SetActive(true);
+        model[1].SetActive(false);
     }
     #endregion
 }

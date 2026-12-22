@@ -51,7 +51,7 @@ public class Interaction_Raycast : MonoBehaviour
             else if (ammoStack != null)
             {
                 as_ref = ammoStack;
-                ammoStack.Interacting(wm);
+                ammoStack.Interacting();
             }
             else if (pui != null)
             {

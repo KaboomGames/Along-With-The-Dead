@@ -5517,7 +5517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction_Raycast
   raycastT: {fileID: 2718577052848972527}
-  range: 1
+  range: 2
   layer:
     serializedVersion: 2
     m_Bits: 4294967295

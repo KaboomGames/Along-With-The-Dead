@@ -52,12 +52,12 @@ public class AmmoStack : MonoBehaviour
         }
     }
 
-    public void Interacting(WeaponManager wm_ref)
+    public void Interacting()
     {
         model.SetActive(false);
         outlineModel.SetActive(true);
         isClose = true;
-        wm = wm_ref;
+        wm = FindObjectOfType<WeaponManager>();
     }
 
     public void StopInteracting()

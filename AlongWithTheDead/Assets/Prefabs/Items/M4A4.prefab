@@ -255,27 +255,8 @@ MonoBehaviour:
   amount: 30
   maxAmmo: 90
   model:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 249436505394855498}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  outlineModel:
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 1068865514532023933}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!1 &6581235481252939621
 GameObject:
   m_ObjectHideFlags: 0
