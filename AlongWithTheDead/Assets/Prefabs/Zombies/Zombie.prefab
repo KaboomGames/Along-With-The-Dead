@@ -211,7 +211,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -2096,14 +2096,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: b34e876975adb0a469c7a72c42e49d36, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Base HumanLArmForearm'\n\tTransform 'Base
-        HumanLArmDigit52'\n\tTransform 'Base HumanLArmDigit31'\n\tTransform 'Base
-        HumanLArmDigit12'\n\tTransform 'Base HumanSpine1'\n\tTransform 'Base HumanHeadJaw'\n\tTransform
-        'Base HumanLArmDigit23'\n\tTransform 'Base HumanLArmUpperarm'\n\tTransform
-        'Base HumanLArmDigit43'\n\tTransform 'Base HumanLLegCalf'\n\tand more ...\n\tFrom
-        animation clip 'Idle'"
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'Base HumanLArmForearm'\n\tTransform 'Base HumanLArmDigit52'\n\tTransform 'Base HumanLArmDigit31'\n\tTransform 'Base HumanLArmDigit12'\n\tTransform 'Base HumanSpine1'\n\tTransform 'Base HumanHeadJaw'\n\tTransform 'Base HumanLArmDigit23'\n\tTransform 'Base HumanLArmUpperarm'\n\tTransform 'Base HumanLArmDigit43'\n\tTransform 'Base HumanLLegCalf'\n\tand more ...\n\tFrom animation clip 'Idle'"
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: b34e876975adb0a469c7a72c42e49d36, type: 3}
       propertyPath: m_ApplyRootMotion

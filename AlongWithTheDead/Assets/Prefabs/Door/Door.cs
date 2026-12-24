@@ -20,6 +20,7 @@ public class Door : MonoBehaviour
     private Interaction_Raycast ir;
     private InputSystem_Actions inputActions;
     private Animator animator;
+    public GameData data;
 
     [Header("SFX")]
     public AudioClip[] clips;
@@ -102,10 +103,37 @@ public class Door : MonoBehaviour
     #region Check Safe Zone Door
     IEnumerator CheckSafeZone()
     {
-        yield return new WaitForSeconds(3f);
+
+        yield return new WaitForSeconds(1f);
         if(endSubCampaign)
             if (playerInSafezone)
+            {
+                yield return new WaitForSeconds(1f);
+                #region Save Temp Data
+                PlayerMovement pm = FindObjectOfType<PlayerMovement>();
+                WeaponManager wm = FindObjectOfType<WeaponManager>();
+                Interaction_Raycast ir = FindObjectOfType<Interaction_Raycast>();
+                //Player
+                data.health = pm.health;
+                //Primary
+                data.primaryID = wm.primaryID;
+                data.primaryClip = wm.primaryClip;
+                data.primaryMag = wm.primaryMag;
+                data.primaryAmount = wm.primaryAmount;
+                data.primaryMax = wm.primaryMax;
+                //Secondary
+                data.secondaryID = wm.secondaryID;
+                data.secondaryClip = wm.secondaryClip;
+                data.secondaryMag = wm.secondaryMag;
+                data.secondaryAmount = wm.secondaryAmount;
+                data.secondaryMax = wm.secondaryMax;
+                //Inventory
+                data.itemSprite = ir.itemSprite;
+                data.itemID = ir.itemID;
+                #endregion
+                yield return new WaitForSeconds(1f);
                 SceneManager.LoadScene(newSceneIndex);
+            }
     }
     #endregion
 }

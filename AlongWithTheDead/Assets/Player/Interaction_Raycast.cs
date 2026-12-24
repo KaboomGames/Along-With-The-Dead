@@ -19,6 +19,7 @@ public class Interaction_Raycast : MonoBehaviour
 
     [Header("Inventory")]
     public Image[] inventoryImage;
+    public Sprite[] itemSprite;
     public bool[] slotFull;
     public int[] itemID;
     #endregion
@@ -95,10 +96,11 @@ public class Interaction_Raycast : MonoBehaviour
     #endregion
 
     #region Assign UI Image
-    public void AssignUIImage(int id, int item,Sprite sprite)
+    public void AssignUIImage(int id, int item, Sprite sprite)
     {
         inventoryImage[id].color = new Color(255, 255, 255, 255);
         inventoryImage[id].sprite = sprite;
+        itemSprite[id] = sprite;
         itemID[id] = item;
         slotFull[id] = true;
     }

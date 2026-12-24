@@ -5526,6 +5526,10 @@ MonoBehaviour:
   - {fileID: 1444514462258822938}
   - {fileID: 2944675771992206375}
   - {fileID: 9035339105033429170}
+  itemSprite:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   slotFull: 000000y
   itemID: 000000000000000000000000i
 --- !u!1 &4819447361789173548
@@ -7121,6 +7125,7 @@ MonoBehaviour:
   progressBar: {fileID: 3993201639017500589}
   progressText: {fileID: 2953341365668816468}
   progressSlider: {fileID: 8991290451212480707}
+  data: {fileID: 11400000, guid: 81dc8bc9c8a8a4a46bda95e44fd5581f, type: 2}
 --- !u!1 &6300410586666855646
 GameObject:
   m_ObjectHideFlags: 0

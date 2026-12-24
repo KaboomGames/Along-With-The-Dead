@@ -30,6 +30,9 @@ public class UIManager : MonoBehaviour
     public GameObject progressBar;
     public TextMeshProUGUI progressText;
     public Slider progressSlider;
+
+    [Header("Reference")]
+    public GameData data;
     #endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,6 +42,32 @@ public class UIManager : MonoBehaviour
         ir = FindObjectOfType<Interaction_Raycast>();
         healthBar.maxValue = pm.maxHealth;
         healthBar.value = pm.health;
+
+        #region Load Items
+        //Load Player
+        pm.health = data.health;
+        //Load Weapons (Primary)
+        wm.primaryID = data.primaryID;
+        wm.primaryClip = data.primaryClip;
+        wm.primaryAmount = data.primaryAmount;
+        wm.primaryMag = data.primaryMag;
+        wm.primaryMax = data.primaryMax;
+        //Load Weapons (Secondary)
+        wm.secondaryID = data.secondaryID;
+        wm.secondaryClip = data.secondaryClip;
+        wm.secondaryAmount = data.secondaryAmount;
+        wm.secondaryMag = data.secondaryMag;
+        wm.secondaryMax = data.secondaryMax;
+        //Grab Primary
+        if (wm.primaryID != -1)
+            wm.Switch_Weapon(true);
+        else
+            wm.Switch_Weapon(false);
+        //Load Inventory
+        for (int i = 0; i < data.itemSprite.Length; i++)
+            if (data.itemSprite[i] != null)
+                ir.AssignUIImage(i, data.itemID[i], data.itemSprite[i]);
+        #endregion
     }
 
     // Update is called once per frame
